@@ -39,16 +39,16 @@ type Msg = { id: string; role: string; content: string; imageUrl?: string | null
 type HistItem = { id: string; title: string; updatedAt: string; status?: string; messageCount?: number }
 
 const SUGGEST_AR = [
-  'ابني لي موقع مطعم كامل بلينك جاهز',
-  'اعمل لي صورة إعلان فخمة لبرجر',
+  'اكتبلي كود موقع مطعم كامل',
+  'اكتبلي برومبت صورة إعلان فخمة لبرجر',
   'اكتب لي بوست تسويقي لمنتجي',
   'ترجم للانجليزية: النجاح يحتاج صبر',
   'جهّز لي مسودة دراسة جدوى لمشروعي',
   'نظم لي جدول مواعيد الأسبوع',
 ]
 const SUGGEST_EN = [
-  'Build me a full restaurant site with ready link',
-  'Generate a luxury burger ad image',
+  'Write the code for a full restaurant site',
+  'Write me a prompt for a luxury burger ad image',
   'Write a marketing post for my product',
   'Draft a feasibility study for my project',
   'Plan my weekly appointments',
@@ -670,7 +670,7 @@ function SubscriberApp() {
       <main className="mx-auto max-w-3xl px-4 pb-72 pt-4">
         <div className="mb-3 flex items-center gap-2 rounded-2xl border border-[#E8C86A]/30 bg-gradient-to-l from-[#E8C86A]/15 to-transparent px-4 py-2.5 text-xs font-bold text-[#F3DD9A]">
           <span aria-hidden>⚡</span>
-          <span>{ar ? 'دراسة جدوى • تنظيم مواعيد • مساعدة في مشروعك • موقع بلينك • صور • عربي وإنجليزي' : 'Feasibility study • scheduling • project help • site with link • images • AR & EN'}</span>
+          <span>{ar ? 'دراسة جدوى • تنظيم مواعيد • مساعدة في مشروعك • كود موقع • برومبت صور وفيديو • عربي وإنجليزي' : 'Feasibility study • scheduling • project help • site code • image and video prompts • AR & EN'}</span>
         </div>
 
         <div className="space-y-3">
@@ -682,7 +682,7 @@ function SubscriberApp() {
             <div className="rounded-3xl border border-white/10 bg-[#0B1120] p-6 text-center">
               <div aria-label="3A AI" className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F3DD9A] via-[#E8C86A] to-[#9A7B2E] text-xl font-black text-[#070A12]">3A</div>
               <p className="mt-3 text-base font-black text-white">{ar ? 'اكتب طلبك وأنا أساعدك' : 'Write your request and I will help'}</p>
-              <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-white/55">{ar ? 'اطلب دراسة جدوى، نظّم مواعيدك، خد مساعدة في مشروعك، ابنِ صفحة بلينك أو ولّد صورة. الرد من غير بحث مباشر على النت.' : 'Ask for a feasibility study, plan appointments, get project help, build a page with a link, or generate an image. No live web search.'}</p>
+              <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-white/55">{ar ? 'اطلب دراسة جدوى، نظّم مواعيدك، خد مساعدة في مشروعك، كود موقع أو برومبت لصورة وفيديو.' : 'Ask for a feasibility study, plan appointments, get project help, site code, or an image or video prompt.'}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {quickPrompts.map((q) => (
                   <button key={q} type="button" onClick={() => handleQuick(q)} className="rounded-full border border-[#E8C86A]/30 bg-[#E8C86A]/10 px-3 py-1.5 text-xs font-bold text-[#F3DD9A] hover:bg-[#E8C86A]/20">

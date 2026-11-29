@@ -10,7 +10,7 @@ export const seo: SeoConfig = {
   "siteName": "3A AI",
   "defaultTitle": "3A AI | مساعد ذكاء اصطناعي بالعربي",
   "titleTemplate": "%s · 3A AI",
-  "defaultDescription": "3A AI — شات ذكي بالعربي والإنجليزي: دراسة جدوى، مواعيد، مواقع بلينك، كتابة وصور. AI chat in Arabic and English.",
+  "defaultDescription": "3A AI — شات ذكي بالعربي والإنجليزي: دراسة جدوى، مواعيد، كود مواقع، كتابة وبرومبتات صور. AI chat in Arabic and English.",
   "keywords": [],
   "locale": "ar",
   "themeColor": "",
@@ -55,7 +55,7 @@ export const seo: SeoConfig = {
     {
       "path": "/",
       "title": "3A AI | مساعد ذكاء اصطناعي بالعربي",
-      "description": "3A AI — شات ذكي بالعربي والإنجليزي: دراسة جدوى، مواعيد، مواقع بلينك، كتابة وصور.",
+      "description": "3A AI — شات ذكي بالعربي والإنجليزي: دراسة جدوى، مواعيد، كود مواقع، كتابة وبرومبتات صور.",
       "summary": "3A AI bilingual AI chat landing"
     },
     {
