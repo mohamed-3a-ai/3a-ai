@@ -71,3 +71,10 @@ export const paymentRequests = sqliteTable('payment_requests', {
   status: text('status').notNull().default('pending'),
   createdAt: text('created_at').notNull(),
 })
+
+export const publishedSites = sqliteTable('published_sites', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull().default(''),
+  html: text('html').notNull().default(''),
+  createdAt: text('created_at').notNull(),
+})

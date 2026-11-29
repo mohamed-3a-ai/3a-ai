@@ -10,7 +10,7 @@
     "build:railway": "vite build --config vite.config.ts",
     "start:railway": "node .output/server/index.mjs",
     "typecheck": "tsc --noEmit",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:migrate": "wrangler d1 migrations apply DB --remote",
     "cf-typegen": "wrangler types",
@@ -43,5 +43,15 @@
   },
   "engines": {
     "node": ">=22.13"
+  },
+  "cloudflare": {
+    "bindings": {
+      "BETTER_AUTH_SECRET": {
+        "description": "A long random string (40+ characters). Keeps logins secure."
+      },
+      "OWNER_EMAIL": {
+        "description": "Your owner login as phone@phone.3a.ai, e.g. 01xxxxxxxxx@phone.3a.ai. The first account with this login becomes the owner."
+      }
+    }
   }
 }

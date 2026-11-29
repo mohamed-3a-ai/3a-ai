@@ -332,9 +332,49 @@ export const ai = {
     })
   },
 
-  /** Web search is not available; throws (the chat treats search as optional). */
-  async search(_options: { query: string; maxResults?: number }): Promise<SearchResult> {
-    throw new Error('Web search is not available.')
+  /** Web search: Tavily when TAVILY_API_KEY is set (free tier, no card), otherwise a keyless DuckDuckGo lookup. */
+  async search(options: { query: string; maxResults?: number }): Promise<SearchResult> {
+    const max = Math.min(options.maxResults ?? 5, 6)
+    const key = await secret('TAVILY_API_KEY')
+    if (key) {
+      const r = await fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+        body: JSON.stringify({ query: options.query, max_results: max, include_answer: true, search_depth: 'basic' }),
+      })
+      if (!r.ok) throw new Error('search failed')
+      const j = (await r.json()) as { answer?: string; results?: { title: string; url: string; content: string }[] }
+      const results = j.results ?? []
+      return {
+        answer: [j.answer, ...results.map((x) => `${x.title}: ${x.content}`)].filter(Boolean).join('\n').slice(0, 3000),
+        sources: results.map((x) => ({ title: x.title, url: x.url })),
+      } as SearchResult
+    }
+    const r = await fetch('https://html.duckduckgo.com/html/?q=' + encodeURIComponent(options.query), {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; 3A-AI/1.0)', 'accept-language': 'ar,en;q=0.8' },
+    })
+    const html = r.ok ? await r.text() : ''
+    const strip = (x: string) => x.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim()
+    const out: { title: string; url: string; snippet: string }[] = []
+    const re = /<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>[\s\S]*?class="result__snippet"[^>]*>([\s\S]*?)<\/a>/g
+    let m: RegExpExecArray | null
+    while ((m = re.exec(html)) && out.length < max) {
+      let url = m[1]
+      const u = url.match(/uddg=([^&]+)/)
+      if (u) url = decodeURIComponent(u[1])
+      if (!url.startsWith('http')) continue
+      out.push({ title: strip(m[2]), url, snippet: strip(m[3]) })
+    }
+    if (!out.length) {
+      // DuckDuckGo often blocks cloud IPs; Wikipedia is the keyless fallback (facts, not prices or news)
+      const lang = /[\u0600-\u06FF]/.test(options.query) ? 'ar' : 'en'
+      const w = await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=${max}&srsearch=${encodeURIComponent(options.query)}`, { headers: { 'user-agent': '3A-AI/1.0' } })
+      if (!w.ok) throw new Error('search failed')
+      const wj = (await w.json()) as { query?: { search?: { title: string; snippet: string }[] } }
+      for (const x of wj.query?.search ?? []) out.push({ title: x.title + ' (Wikipedia)', url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(x.title.replace(/ /g, '_'))}`, snippet: strip(x.snippet) })
+    }
+    if (!out.length) throw new Error('no results')
+    return { answer: out.map((x) => `${x.title}: ${x.snippet}`).join('\n').slice(0, 3000), sources: out.map((x) => ({ title: x.title, url: x.url })) } as SearchResult
   },
 
   /** Generate an image (FLUX schnell on Workers AI); the result is stored with this app's files. */

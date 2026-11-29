@@ -1,4 +1,5 @@
 import { createServerFn } from '@tanstack/react-start'
+import { gt } from 'drizzle-orm'
 import { leads } from '@/db/schema'
 
 export const saveLead = createServerFn({ method: 'POST' })
@@ -19,6 +20,8 @@ export const saveLead = createServerFn({ method: 'POST' })
     }
     const { getDb } = await import('@/lib/db')
     const db = await getDb()
+    const recent = await db.select({ id: leads.id }).from(leads).where(gt(leads.createdAt, new Date(Date.now() - 3600000).toISOString())).limit(40)
+    if (recent.length >= 40) throw new Error('too many requests, try again later')
     await db.insert(leads).values({
       id: crypto.randomUUID(),
       name: data.name.trim(),

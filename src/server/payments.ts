@@ -49,7 +49,7 @@ export const submitReceipt = createServerFn({ method: 'POST' })
     const pend = await db.select().from(paymentRequests).where(eq(paymentRequests.userId, user.id)).orderBy(desc(paymentRequests.createdAt)).limit(1)
     if (pend[0]?.status === 'pending') throw new Error('عندك طلب قيد المراجعة بالفعل')
     const ext = (file.name.split('.').pop() || 'jpg').slice(0, 5).replace(/[^a-zA-Z0-9]/g, '') || 'jpg'
-    const key = `public/receipts/${user.id}/${crypto.randomUUID()}.${ext}`
+    const key = `receipts/${user.id}/${crypto.randomUUID()}.${ext}`
     const stored = await storage.put(key, await file.arrayBuffer(), { contentType: file.type })
     await db.insert(paymentRequests).values({ id: crypto.randomUUID(), userId: user.id, name, phone, receiptUrl: stored.url, status: 'pending', createdAt: new Date().toISOString() })
     return { ok: true as const }

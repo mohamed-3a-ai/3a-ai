@@ -10,8 +10,6 @@
     {
       "binding": "DB",
       "database_name": "3a-ai-db",
-      // Replace with the id printed by `wrangler d1 create 3a-ai-db`. Any value works for local dev.
-      "database_id": "REPLACE_WITH_YOUR_D1_ID",
       "migrations_dir": "migrations"
     }
   ]

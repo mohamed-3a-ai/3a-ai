@@ -18,6 +18,8 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
+import { Route as ApiChatStreamRouteImport } from './routes/api/chat-stream'
+import { Route as SSplatRouteImport } from './routes/s.$'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiFilesSplatRouteImport } from './routes/api/files.$'
 import { Route as ApiVoiceSpeechRouteImport } from './routes/api/voice/speech'
@@ -68,6 +70,16 @@ const SubscribeRoute = SubscribeRouteImport.update({
   path: '/subscribe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatStreamRoute = ApiChatStreamRouteImport.update({
+  id: '/api/chat-stream',
+  path: '/api/chat-stream',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SSplatRoute = SSplatRouteImport.update({
+  id: '/s/$',
+  path: '/s/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -99,6 +111,8 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/subscribe': typeof SubscribeRoute
+  '/api/chat-stream': typeof ApiChatStreamRoute
+  '/s/$': typeof SSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
   '/api/voice/speech': typeof ApiVoiceSpeechRoute
@@ -114,6 +128,8 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/subscribe': typeof SubscribeRoute
+  '/api/chat-stream': typeof ApiChatStreamRoute
+  '/s/$': typeof SSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
   '/api/voice/speech': typeof ApiVoiceSpeechRoute
@@ -130,6 +146,8 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/subscribe': typeof SubscribeRoute
+  '/api/chat-stream': typeof ApiChatStreamRoute
+  '/s/$': typeof SSplatRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/files/$': typeof ApiFilesSplatRoute
   '/api/voice/speech': typeof ApiVoiceSpeechRoute
@@ -147,6 +165,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/sitemap.xml'
     | '/subscribe'
+    | '/api/chat-stream'
+    | '/s/$'
     | '/api/auth/$'
     | '/api/files/$'
     | '/api/voice/speech'
@@ -162,6 +182,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/sitemap.xml'
     | '/subscribe'
+    | '/api/chat-stream'
+    | '/s/$'
     | '/api/auth/$'
     | '/api/files/$'
     | '/api/voice/speech'
@@ -177,6 +199,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/sitemap.xml'
     | '/subscribe'
+    | '/api/chat-stream'
+    | '/s/$'
     | '/api/auth/$'
     | '/api/files/$'
     | '/api/voice/speech'
@@ -193,6 +217,8 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SubscribeRoute: typeof SubscribeRoute
+  ApiChatStreamRoute: typeof ApiChatStreamRoute
+  SSplatRoute: typeof SSplatRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiFilesSplatRoute: typeof ApiFilesSplatRoute
   ApiVoiceSpeechRoute: typeof ApiVoiceSpeechRoute
@@ -264,6 +290,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubscribeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat-stream': {
+      id: '/api/chat-stream'
+      path: '/api/chat-stream'
+      fullPath: '/api/chat-stream'
+      preLoaderRoute: typeof ApiChatStreamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/s/$': {
+      id: '/s/$'
+      path: '/s/$'
+      fullPath: '/s/$'
+      preLoaderRoute: typeof SSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -305,6 +345,8 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SubscribeRoute: SubscribeRoute,
+  ApiChatStreamRoute: ApiChatStreamRoute,
+  SSplatRoute: SSplatRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiFilesSplatRoute: ApiFilesSplatRoute,
   ApiVoiceSpeechRoute: ApiVoiceSpeechRoute,

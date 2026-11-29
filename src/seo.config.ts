@@ -7,10 +7,10 @@ import type { SeoConfig } from '@/lib/monstarx/seo'
 
 export const seo: SeoConfig = {
   "siteUrl": "",
-  "siteName": "معايا كود برمجه تعرف تحولو",
-  "defaultTitle": "3A AI | وكلاء ذكاء اصطناعي وأتمتة",
+  "siteName": "3A AI",
+  "defaultTitle": "3A AI | مساعد ذكاء اصطناعي بالعربي",
   "titleTemplate": "%s · 3A AI",
-  "defaultDescription": "3A AI — وكلاء ذكاء اصطناعي وأتمتة وشات بوتس بالعربي والإنجليزي. Premium AI agents, automation and chatbots in AR & EN.",
+  "defaultDescription": "3A AI — شات ذكي بالعربي والإنجليزي: دراسة جدوى، مواعيد، مواقع بلينك، كتابة وصور. AI chat in Arabic and English.",
   "keywords": [],
   "locale": "ar",
   "themeColor": "",
@@ -54,9 +54,9 @@ export const seo: SeoConfig = {
   "pages": [
     {
       "path": "/",
-      "title": "3A AI | وكلاء ذكاء اصطناعي وأتمتة",
-      "description": "3A AI — وكيل وحلول ذكاء اصطناعي فاخرة وسريعة: وكلاء AI، أتمتة، شات بوتس. Premium AI agents for global clients.",
-      "summary": "3A AI premium bilingual AI agency landing"
+      "title": "3A AI | مساعد ذكاء اصطناعي بالعربي",
+      "description": "3A AI — شات ذكي بالعربي والإنجليزي: دراسة جدوى، مواعيد، مواقع بلينك، كتابة وصور.",
+      "summary": "3A AI bilingual AI chat landing"
     },
     {
       "path": "/app",

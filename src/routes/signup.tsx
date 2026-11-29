@@ -26,7 +26,7 @@ function Signup() {
     },
     {
       refresh: false,
-      onSuccess: () => window.location.assign('/app'),
+      onSuccess: () => window.location.assign((new URLSearchParams(window.location.search).get('next') || '/app').replace(/^(?!\/[^/])/, '/app')),
     },
   )
 

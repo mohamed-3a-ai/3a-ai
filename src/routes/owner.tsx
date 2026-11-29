@@ -72,6 +72,7 @@ function OwnerPage() {
     { icon: MessageSquare, label: 'رسائل الشات', value: s.messages },
   ]
 
+  const pendingCount = data.pay.requests.filter((r) => r.status === 'pending').length
   return (
     <div dir="rtl" className="min-h-screen bg-[#070A12] text-[#F5F2E8]">
       <header className="sticky top-0 z-10 border-b border-[#E8C86A]/25 bg-[#070A12]/95 backdrop-blur">
@@ -90,6 +91,11 @@ function OwnerPage() {
       </header>
 
       <main className="mx-auto max-w-6xl space-y-8 px-4 py-6">
+        {pendingCount > 0 ? (
+          <a href="#payments" className="block rounded-2xl border-2 border-[#E8C86A] bg-[#E8C86A]/15 p-4 text-center font-black text-[#F3DD9A]">
+            🔔 عندك {pendingCount} {pendingCount === 1 ? 'طلب دفع جديد' : 'طلبات دفع جديدة'} مستنية المراجعة — دوس هنا
+          </a>
+        ) : null}
         <section className="grid grid-cols-2 gap-3 md:grid-cols-5">
           {cards.map((c) => (
             <div key={c.label} className="rounded-3xl border border-white/10 bg-white/[.03] p-4 text-center">
@@ -112,17 +118,17 @@ function OwnerPage() {
         </section>
 
         <section className="rounded-3xl border border-white/10 bg-white/[.02] p-5">
-          <h2 className="text-lg font-black">طلبات الدفع</h2>
+          <h2 id="payments" className="flex items-center gap-2 text-lg font-black">طلبات الدفع{pendingCount > 0 ? <span className="rounded-full bg-red-500 px-2.5 py-0.5 text-sm text-white">{pendingCount}</span> : null}</h2>
           <div className="mt-4 space-y-3">
             {data.pay.requests.map((r) => (
-              <div key={r.id} className="rounded-2xl border border-white/10 p-3 text-sm">
+              <div key={r.id} className={r.status === 'pending' ? 'rounded-2xl border-2 border-[#E8C86A] bg-[#E8C86A]/10 p-3 text-sm' : 'rounded-2xl border border-white/10 p-3 text-sm'}>
                 <div className="flex items-start gap-3">
                   <a href={r.receiptUrl} target="_blank" rel="noreferrer"><img src={r.receiptUrl} alt="إيصال" className="h-20 w-20 rounded-xl object-cover" /></a>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{r.name || '—'}</p>
                     <p className="text-xs text-white/60" dir="ltr">{r.phone}</p>
                     <p className="text-xs text-white/40" dir="ltr">{r.createdAt.slice(0, 16).replace('T', ' ')}</p>
-                    <p className="mt-1 text-xs">{r.status === 'pending' ? 'قيد المراجعة' : r.status === 'done' ? 'تم التفعيل' : 'مرفوض'}</p>
+                    <p className="mt-1 text-xs">{r.status === 'pending' ? '🆕 جديد — قيد المراجعة' : r.status === 'done' ? 'تم التفعيل' : 'مرفوض'}</p>
                   </div>
                 </div>
                 {r.status === 'pending' ? (

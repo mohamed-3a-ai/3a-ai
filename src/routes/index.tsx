@@ -49,92 +49,82 @@ const WHATSAPP_NUMBER = '' // optional contact number (digits with country code)
 const T = {
   ar: {
     dir: 'rtl' as const,
-    nav: { services: 'الخدمات', process: 'طريقة العمل', pricing: 'الباقات', faq: 'أسئلة شائعة', contact: 'اطلب مشروعك' },
-    badge: '3A AI • شريك الذكاء الاصطناعي للعملاء العالميين',
+    nav: { services: 'الخدمات', process: 'طريقة العمل', pricing: 'العرض', faq: 'أسئلة شائعة', contact: 'اطلب مشروعك' },
+    badge: '3A AI • مساعدك الذكي لمشروعك',
     h1a: 'ذكاء اصطناعي',
     h1b: 'يفخّم شغلك',
-    sub: 'نبني لك وكلاء AI وشات موقع سريع وأنيق يخدم عملاءك بالعربي والإنجليزي — تصميم عالمي، سرعة فائقة، وتسليم يليق ببراند كبير.',
-    cta1: 'اطلب مشروعك الآن',
+    sub: 'شات ذكي بالعربي والإنجليزي يساعدك في دراسة الجدوى وتنظيم المواعيد وبناء صفحة لمشروعك، ويرد بلينك جاهز.',
+    cta1: 'ابدأ التجربة المجانية',
     cta2: 'شاهد الخدمات',
-    fast: 'سريع • فخم • ثنائي اللغة',
+    fast: 'عربي • إنجليزي • من الموبايل',
     stats: [
-      { n: '48h', l: 'تسليم أول نسخة' },
+      { n: 'يوم', l: 'تجربة مجانية' },
+      { n: '700 ج', l: 'اشتراك شهري' },
       { n: 'AR + EN', l: 'عربي وإنجليزي' },
-      { n: '24/7', l: 'وكلاء لا تنام' },
-      { n: '100%', l: 'تصميم يليق بعميل عالمي' },
+      { n: 'لينك', l: 'موقع جاهز تبعته' },
     ],
-    trusted: 'يثق بنا أصحاب الطموح العالمي في',
+    trusted: 'مناسب لأصحاب',
     niches: ['المتاجر', 'العقارات', 'العيادات', 'المطاعم', 'التعليم', 'اللوجستيات'],
-    servicesTitle: 'ماذا نبني لك؟',
-    servicesSub: 'ست خدمات جاهزة تتحول لمشروعك الخاص في أيام وليس شهور',
+    servicesTitle: 'الشات يساعدك في إيه؟',
+    servicesSub: 'ست حاجات بيعملها فعلا. اطلبها بالكلام وخد النتيجة.',
     services: [
-      { t: 'وكلاء AI', d: 'موظف ذكي يرد على عملاءك، يحجز، يبيع، ويتابع — بالعربي والإنجليزي.', p: 'من الفكرة للتشغيل' },
-      { t: 'أتمتة الأعمال', d: 'نربط أدواتك ونلغي الشغل اليدوي: فواتير، حجوزات، متابعة، تقارير.', p: 'توفير ساعات يوميا' },
-      { t: 'شات موقع 3A AI', d: 'شات نصي داخل الموقع يرد بالعربي والإنجليزي مع تجربة يومية — بدون بوت واتساب.', p: 'شات الموقع فقط' },
-      { t: 'تحليل البيانات', d: 'لوحات تقارير نظيفة تقولك مين بيشتري وليه — وتقترح الخطوة الجاية.', p: 'قرارات بالأرقام' },
-      { t: 'الصوت الذكي', d: 'تحويل الكلام لنص والرد صوتيا — مثالي لخدمة العملاء والمحتوى.', p: 'عربي وإنجليزي' },
-      { t: 'التكاملات', d: 'نركّب الـ AI داخل موقعك وسيستمك الحالي بدون ما توقف شغلك.', p: 'تركيب نظيف وسريع' },
+      { t: 'دراسة جدوى', d: 'مسودة دراسة جدوى مرتبة: السوق والتكاليف والإيرادات ونقطة التعادل والمخاطر، بأرقام تقديرية توضّح افتراضاتها.', p: 'مسودة تراجعها بنفسك' },
+      { t: 'تنظيم المواعيد', d: 'جدول أسبوعي أو شهري، ترتيب المواعيد والأولويات، وصفحة حجز بسيطة تبعتها لعملائك.', p: 'جداول وصفحات حجز' },
+      { t: 'مساعدة في مشروعك', d: 'فكرة، اسم، خطة بداية، تسعير، ورسائل للعملاء. تسأل ويرد خطوة خطوة.', p: 'من الفكرة للتنفيذ' },
+      { t: 'بناء موقع بلينك', d: 'قوله شكل الموقع، يبنيه صفحة واحدة وينشره ويديك لينك تفتحه وتبعته.', p: 'صفحة واحدة ثابتة' },
+      { t: 'كتابة وترجمة', d: 'منشورات، وصف منتجات، رسائل رسمية، وترجمة عربي وإنجليزي.', p: 'عربي وإنجليزي' },
+      { t: 'صور بالذكاء الاصطناعي', d: 'ولّد صورة إعلان أو غلاف من وصف بسيط.', p: 'من وصف نصي' },
     ],
     whyTitle: 'ليه 3A AI؟',
     why: [
-      { t: 'فخامة عالمية', d: 'تصميم داكن راقٍ بلمسة ذهبية وخطوط واضحة — انطباع أول يبيع عنك.' },
+      { t: 'فخامة وجودة', d: 'تصميم داكن راقٍ بلمسة ذهبية وخطوط واضحة — انطباع أول يبيع عنك.' },
       { t: 'سرعة حقيقية', d: 'صفحة خفيفة تفتح في ثانية على الموبايل — بدون صور تقيلة.' },
       { t: 'لغتان معا', d: 'كل كلمة عربي يقابلها إنجليزي بنفس الجودة والاتجاه الصحيح.' },
     ],
-    processTitle: 'من أول رسالة للإطلاق في 4 خطوات',
+    processTitle: 'ازاي تستخدمه في 4 خطوات',
     steps: [
-      { t: 'رسالة واحدة', d: 'تحكيلنا فكرتك صوت أو كتابة — ونرد بخطة واضحة وسعر ثابت.' },
-      { t: 'تصميم فخم', d: 'تشوف شكل مشروعك قبل التنفيذ وتعتمد الهوية واللغتين.' },
-      { t: 'بناء سريع', d: 'نبني الوكيل أو الأتمتة ونربطها بأدواتك ونختبرها معك.' },
-      { t: 'إطلاق ودعم', d: 'نطلق رسميا ونتابع الأداء ونطور باستمرار.' },
+      { t: 'سجّل وجرّب', d: 'تجربة مجانية يوم كامل بدون دفع.' },
+      { t: 'اكتب طلبك', d: 'بالعربي أو بالصوت: دراسة جدوى، مواعيد، موقع، أي حاجة من الست.' },
+      { t: 'عدّل', d: 'قوله يغيّر أي حاجة لحد ما ترضى.' },
+      { t: 'خد النتيجة', d: 'نص تنسخه أو لينك موقع تفتحه وتبعته.' },
     ],
-    pricingTitle: 'باقات واضحة',
-    pricingSub: 'اختر ما يناسبك — ويمكنك البدء بأي باقة والتوسع لاحقا',
-    plans: [
-      { n: 'Launch', pr: 'ابدأ بقوة', f: ['صفحة فخمة AR + EN', 'شات بوت أساسي', 'ربط واتساب', 'تسليم سريع'] },
-      { n: 'Scale', pr: 'الأكثر طلبا', f: ['وكيل AI مخصص', 'أتمتة كاملة', 'تقارير ذكية', 'دعم أولوية'], hot: true },
-      { n: 'Global', pr: 'للبراندات الكبيرة', f: ['عدة لغات وفروع', 'صوت + تكاملات', 'فريق مخصص', 'SLA ودعم 24/7'] },
-    ],
-    faqTitle: 'أسئلة بتتسأل كثير',
-    faqs: [
-      { q: 'هل الموقع والوكيل بالعربي والإنجليزي فعلا؟', a: 'نعم. كل المحتوى مكتوب باللغتين، والعربي باتجاه RTL والخط العربي، والإنجليزي باتجاه LTR — والزائر يبدّل بضغطة واحدة.' },
-      { q: 'كم يستغرق التنفيذ؟', a: 'أول نسخة خلال 48 ساعة في أغلب المشاريع، والإطلاق الكامل خلال أيام حسب حجم الأتمتة والتكاملات.' },
-      { q: 'هل أحتاج خبرة تقنية؟', a: 'لا. نستلم منك الفكرة ونسلّمك مشروعا شغالا مع شرح بسيط وفيديو استخدام.' },
-    ],
+    pricingTitle: 'عرض واحد واضح',
+    pricingSub: 'جرّب مجانا يوم كامل، وبعدها اشتراك شهري واحد.',
+    offer: { trial: 'تجربة مجانية', trialSub: 'يوم كامل بدون دفع', then: 'بعدها', price: '700', cur: 'جنيه / شهر', days: 'لمدة 30 يوم من التفعيل', f: ['شات ذكي بالعربي والإنجليزي', 'دراسة جدوى ومواعيد وموقع بلينك وكتابة وصور', 'بعد التجربة: حوّل 700 ج على الرقم اللي هيظهرلك جوه التطبيق', 'ارفع صورة التحويل، ويتفعل اشتراكك 30 يوم بعد المراجعة'], cta: 'اشترك الآن — حوّل وارفع الإيصال', trialLink: 'جرّب مجانا يوم (بدون دفع)' },
     contactTitle: 'احكي لنا فكرتك',
     contactSub: 'املأ النموذج وسنتواصل معك في أقرب وقت — بدون تسجيل',
     form: { name: 'اسمك', phone: 'رقم التواصل', type: 'نوع المشروع', msg: 'احكي لنا باختصار', send: 'إرسال الطلب', sent: 'وصلنا طلبك. هنتواصل معاك قريبا.' },
-    types: ['وكيل AI', 'أتمتة أعمال', 'شات موقع', 'صفحة فخمة', 'شيء آخر'],
-    footer: 'صُنع بفخامة ليليق بعملاء عالميين',
+    types: ['دراسة جدوى', 'موقع بلينك', 'تنظيم مواعيد', 'كتابة وترجمة', 'صور بالذكاء الاصطناعي', 'شيء آخر'],
+    footer: 'صُنع بفخامة بالعربي والإنجليزي',
     rights: 'جميع الحقوق محفوظة',
   },
   en: {
     dir: 'ltr' as const,
-    nav: { services: 'Services', process: 'Process', pricing: 'Plans', faq: 'FAQ', contact: 'Start your project' },
-    badge: '3A AI • Premium AI partner for global clients',
+    nav: { services: 'Services', process: 'Process', pricing: 'Offer', faq: 'FAQ', contact: 'Start your project' },
+    badge: '3A AI • Your smart assistant for your project',
     h1a: 'AI that makes',
     h1b: 'your business shine',
-    sub: 'We build fast, elegant AI agents and website chat in Arabic & English — world-class design, blazing speed, and delivery worthy of a big brand.',
-    cta1: 'Start your project',
+    sub: 'A smart chat in Arabic and English that helps with feasibility studies, appointment planning and a page for your project, and hands back a ready link.',
+    cta1: 'Start free trial',
     cta2: 'Explore services',
-    fast: 'Fast • Premium • Bilingual',
+    fast: 'Arabic • English • From your phone',
     stats: [
-      { n: '48h', l: 'First version' },
+      { n: '1 day', l: 'Free trial' },
+      { n: '700 EGP', l: 'Monthly plan' },
       { n: 'AR + EN', l: 'Arabic & English' },
-      { n: '24/7', l: 'Agents that never sleep' },
-      { n: '100%', l: 'Global-client look' },
+      { n: 'Link', l: 'Ready site to share' },
     ],
-    trusted: 'Built for ambitious brands in',
+    trusted: 'Made for owners of',
     niches: ['E-commerce', 'Real estate', 'Clinics', 'Restaurants', 'Education', 'Logistics'],
-    servicesTitle: 'What do we build?',
-    servicesSub: 'Six ready services tailored to your project in days, not months',
+    servicesTitle: 'What does the chat help with?',
+    servicesSub: 'Six things it really does. Ask in plain words and get the result.',
     services: [
-      { t: 'AI Agents', d: 'A smart employee that answers, books, sells and follows up — in AR & EN.', p: 'From idea to live' },
-      { t: 'Automation', d: 'We connect your tools and kill manual work: invoices, bookings, follow-ups.', p: 'Save hours daily' },
-      { t: '3A AI website chat', d: 'Text chat inside the website in AR & EN with daily trial — no WhatsApp bot.', p: 'Website chat only' },
-      { t: 'Analytics', d: 'Clean dashboards showing who buys and why — with next-step suggestions.', p: 'Decisions by numbers' },
-      { t: 'Voice AI', d: 'Speech-to-text and voice replies — perfect for support and content.', p: 'AR & EN voice' },
-      { t: 'Integrations', d: 'We plug AI into your current site and systems without stopping work.', p: 'Clean fast setup' },
+      { t: 'Feasibility study', d: 'A structured draft: market, costs, revenue, break-even and risks, with estimates that state their assumptions.', p: 'A draft you review' },
+      { t: 'Appointment planning', d: 'Weekly or monthly schedules, ordered priorities, and a simple booking page to send to clients.', p: 'Schedules and booking pages' },
+      { t: 'Help with your project', d: 'Idea, name, starter plan, pricing and client messages, step by step.', p: 'From idea to action' },
+      { t: 'Site with a link', d: 'Describe the look. It builds a one-page site, publishes it and gives you a link to open and share.', p: 'One static page' },
+      { t: 'Writing and translation', d: 'Posts, product descriptions, formal messages, Arabic and English translation.', p: 'Arabic and English' },
+      { t: 'AI images', d: 'Generate an ad or cover image from a short description.', p: 'From a text prompt' },
     ],
     whyTitle: 'Why 3A AI?',
     why: [
@@ -142,31 +132,21 @@ const T = {
       { t: 'Real speed', d: 'Lightweight page opening in a second on mobile — no heavy images.' },
       { t: 'Two languages', d: 'Every Arabic line has an English twin with correct direction.' },
     ],
-    processTitle: 'From first message to launch in 4 steps',
+    processTitle: 'How to use it in 4 steps',
     steps: [
-      { t: 'One message', d: 'Tell us your idea — get a clear plan and fixed price.' },
-      { t: 'Premium design', d: 'See your project look before build and approve both languages.' },
-      { t: 'Fast build', d: 'We build the agent or automation and test it with you.' },
-      { t: 'Launch & care', d: 'We launch officially and keep improving.' },
+      { t: 'Sign up and try', d: 'A free full-day trial, no payment.' },
+      { t: 'Write your request', d: 'In Arabic or by voice: study, schedule, site, any of the six.' },
+      { t: 'Adjust', d: 'Ask it to change anything until you are happy.' },
+      { t: 'Take the result', d: 'Text to copy, or a site link to open and share.' },
     ],
-    pricingTitle: 'Clear plans',
-    pricingSub: 'Pick what fits — start anywhere and scale later',
-    plans: [
-      { n: 'Launch', pr: 'Start strong', f: ['Luxury page AR + EN', 'Starter chatbot', 'WhatsApp link', 'Fast delivery'] },
-      { n: 'Scale', pr: 'Most popular', f: ['Custom AI agent', 'Full automation', 'Smart reports', 'Priority support'], hot: true },
-      { n: 'Global', pr: 'For big brands', f: ['Multi-branch & languages', 'Voice + integrations', 'Dedicated team', '24/7 SLA'] },
-    ],
-    faqTitle: 'Frequently asked',
-    faqs: [
-      { q: 'Is it really Arabic + English?', a: 'Yes. Every line exists in both languages — Arabic in RTL with Arabic font, English in LTR — switchable in one tap.' },
-      { q: 'How long does it take?', a: 'First version within 48 hours for most projects, full launch within days depending on scope.' },
-      { q: 'Do I need technical skills?', a: 'No. Give us the idea, receive a working project with a simple guide.' },
-    ],
+    pricingTitle: 'One clear offer',
+    pricingSub: 'Try it free for a full day, then one monthly plan.',
+    offer: { trial: 'Free trial', trialSub: 'A full day, no payment', then: 'Then', price: '700', cur: 'EGP / month', days: '30 days from activation', f: ['Smart chat in Arabic and English', 'Feasibility studies, scheduling, site with a link, writing and images', 'After the trial: transfer 700 EGP to the number shown inside the app', 'Upload the transfer receipt; your 30 days start after review'], cta: 'Subscribe now — transfer and upload receipt', trialLink: 'Try free for a day (no payment)' },
     contactTitle: 'Tell us your idea',
     contactSub: 'Fill the form and we will contact you soon — no signup',
     form: { name: 'Your name', phone: 'Contact number', type: 'Project type', msg: 'Briefly describe', send: 'Send request', sent: 'Request received. We will contact you soon.' },
-    types: ['AI Agent', 'Automation', 'Website chat', 'Luxury page', 'Something else'],
-    footer: 'Crafted with luxury for global clients',
+    types: ['Feasibility study', 'Site with a link', 'Scheduling', 'Writing and translation', 'AI images', 'Something else'],
+    footer: 'Crafted with luxury in Arabic and English',
     rights: 'All rights reserved',
   },
 }
@@ -176,7 +156,6 @@ const ICONS = [Bot, Zap, MessageSquare, BarChart3, Mic, Puzzle]
 function ThreeAAI() {
   const [lang, setLang] = useState<Lang>('ar')
   const [ready, setReady] = useState(false)
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [kind, setKind] = useState('')
@@ -220,8 +199,8 @@ function ThreeAAI() {
       const digits = WHATSAPP_NUMBER.replace(/\D/g, '')
       const text =
         lang === 'ar'
-          ? `مرحبا 3A AI — أنا ${name || 'عميل جديد'} (${phone || 'بدون رقم'}) — مشروع: ${kind || 'وكيل AI'} — التفاصيل: ${msg || 'أريد استشارة'}`
-          : `Hello 3A AI — I'm ${name || 'a new client'} (${phone || 'no number'}) — Project: ${kind || 'AI Agent'} — Details: ${msg || 'I need a consultation'}`
+          ? `مرحبا 3A AI — أنا ${name || 'عميل جديد'} (${phone || 'بدون رقم'}) — مشروع: ${kind || 'استفسار'} — التفاصيل: ${msg || 'أريد استشارة'}`
+          : `Hello 3A AI — I'm ${name || 'a new client'} (${phone || 'no number'}) — Project: ${kind || 'Inquiry'} — Details: ${msg || 'I need a consultation'}`
       if (digits) {
         window.open(`https://wa.me/${digits}?text=${encodeURIComponent(text)}`, '_blank')
       }
@@ -254,7 +233,6 @@ function ThreeAAI() {
             <a href="#services" className="transition hover:text-white">{t.nav.services}</a>
             <a href="#process" className="transition hover:text-white">{t.nav.process}</a>
             <a href="#pricing" className="transition hover:text-white">{t.nav.pricing}</a>
-            <a href="#faq" className="transition hover:text-white">{t.nav.faq}</a>
             <a href="/app" className="transition hover:text-white">الشات / Chat</a>
           </nav>
           <div className="ms-2 flex items-center gap-2 md:ms-4">
@@ -284,9 +262,6 @@ function ThreeAAI() {
               </>
             ) : (
               <>
-                <a href="/signup" className="gold-btn rounded-full px-4 py-2 text-sm font-black">
-                  {t.nav.contact}
-                </a>
                 <a href="/login" className="rounded-full border border-white/15 px-4 py-2 text-sm font-bold text-white/80 transition hover:border-white/40 hover:text-white">
                   {lang === 'ar' ? 'دخول' : 'Sign in'}
                 </a>
@@ -315,18 +290,6 @@ function ThreeAAI() {
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 md:text-lg" style={{ overflowWrap: 'anywhere' }}>
               {t.sub}
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="/signup" className="gold-btn inline-flex items-center gap-2 rounded-full px-6 py-3 font-black shadow-xl">
-                {t.cta1}
-                <Arrow className="h-4 w-4" />
-              </a>
-              <a href="/app" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#141B2E] px-6 py-3 font-bold text-white transition hover:border-white/30">
-                {lang === 'ar' ? 'جرّب الشات مجانا ليوم كامل' : 'Try chat free for a full day'}
-              </a>
-            </div>
-            <p className="mt-3 text-xs text-white/55">
-              {lang === 'ar' ? 'بدون بطاقة — سجّل برقمك في دقيقة وافتح الشات فورا. الدخول من زر دخول أعلى الصفحة.' : 'No card — register with your number in a minute and open chat instantly. Sign in from the top button.'}
             </p>
             <dl className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {t.stats.map((s) => (
@@ -426,65 +389,28 @@ function ThreeAAI() {
         </div>
       </section>
 
-      {/* pricing */}
-      <section id="pricing" className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="text-2xl font-black md:text-4xl">{t.pricingTitle}</h2>
-        <p className="mt-2 text-white/60">{t.pricingSub}</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {t.plans.map((p) => (
-            <article
-              key={p.n}
-              className={`min-w-0 rounded-3xl p-6 ${'hot' in p && p.hot ? 'border-2 border-[#E8C86A]/70 bg-gradient-to-b from-[#E8C86A]/15 to-transparent' : 'glass'}`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xl font-black">{p.n}</h3>
-                {'hot' in p && p.hot && (
-                  <span className="gold-btn rounded-full px-3 py-1 text-xs font-black">
-                    <Rocket className="me-1 inline h-3.5 w-3.5" />
-                    {p.pr}
-                  </span>
-                )}
-              </div>
-              {!('hot' in p && p.hot) && <p className="mt-1 text-sm text-white/55">{p.pr}</p>}
-              <ul className="mt-5 space-y-2.5 text-sm">
-                {p.f.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-white/80">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E8C86A]" />
-                    <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <a href="/signup" className={`mt-6 block rounded-full py-3 text-center font-black ${'hot' in p && p.hot ? 'gold-btn' : 'border border-white/15 bg-[#141B2E] text-white hover:border-[#E8C86A]/50'}`}>
-                {t.cta1}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* faq */}
-      <section id="faq" className="mx-auto max-w-4xl px-4 pb-14">
-        <h2 className="text-center text-2xl font-black md:text-3xl">{t.faqTitle}</h2>
-        <div className="mt-6 space-y-3">
-          {t.faqs.map((f, i) => {
-            const open = openFaq === i
-            return (
-              <div key={f.q} className="glass min-w-0 overflow-hidden rounded-2xl">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(open ? null : i)}
-                  className="flex w-full items-center justify-between gap-3 p-5 text-start font-bold"
-                >
-                  <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>{f.q}</span>
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition ${open ? 'gold-btn' : 'bg-white/10'}`}>
-                    {open ? '−' : '+'}
-                  </span>
-                </button>
-                {open && <p className="px-5 pb-5 text-sm leading-relaxed text-white/65" style={{ overflowWrap: 'anywhere' }}>{f.a}</p>}
-              </div>
-            )
-          })}
-        </div>
+      {/* offer */}
+      <section id="pricing" className="mx-auto max-w-md px-4 py-14">
+        <h2 className="text-center text-2xl font-black md:text-3xl">{t.pricingTitle}</h2>
+        <p className="mt-2 text-center text-white/60">{t.pricingSub}</p>
+        <article className="mt-8 min-w-0 rounded-3xl border-2 border-[#E8C86A]/70 bg-gradient-to-b from-[#E8C86A]/15 to-transparent p-6 text-center">
+          <p className="text-lg font-black">{t.offer.trial}</p>
+          <p className="text-sm text-white/60">{t.offer.trialSub}</p>
+          <p className="mt-5 text-sm text-white/60">{t.offer.then}</p>
+          <p className="text-5xl font-black text-[#F3DD9A]">{t.offer.price}</p>
+          <p className="font-bold">{t.offer.cur}</p>
+          <p className="text-xs text-white/55">{t.offer.days}</p>
+          <ul className="mt-5 space-y-2.5 text-start text-sm">
+            {t.offer.f.map((f) => (
+              <li key={f} className="flex items-start gap-2 text-white/80">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E8C86A]" />
+                <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={signedIn ? '/subscribe' : '/signup?next=/subscribe'} className="gold-btn mt-6 block rounded-full py-3 text-center font-black">{t.offer.cta}</a>
+          <a href={signedIn ? '/app' : '/signup'} className="mt-3 block rounded-full border border-white/20 py-2.5 text-center text-sm font-bold text-white/85">{t.offer.trialLink}</a>
+        </article>
       </section>
 
       {/* contact */}
@@ -496,11 +422,11 @@ function ThreeAAI() {
             <div className="mt-6 space-y-3 text-sm">
               <p className="glass flex items-center gap-2 rounded-2xl p-4">
                 <Zap className="h-5 w-5 shrink-0 text-[#E8C86A]" />
-                {lang === 'ar' ? 'رد خلال ساعات — وليس أيام' : 'Reply within hours — not days'}
+                {lang === 'ar' ? 'هنرد عليك على رقمك' : 'We reply on the number you give'}
               </p>
               <p className="glass flex items-center gap-2 rounded-2xl p-4">
                 <Globe className="h-5 w-5 shrink-0 text-[#E8C86A]" />
-                {lang === 'ar' ? 'نتعامل مع عملاء من أي دولة وبأي عملة' : 'We work with clients from any country, any currency'}
+                {lang === 'ar' ? 'الاشتراك بالجنيه المصري' : 'Subscription is in Egyptian pounds'}
               </p>
             </div>
           </div>

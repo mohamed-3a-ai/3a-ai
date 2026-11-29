@@ -1,14 +1,64 @@
 import { createServerFn } from '@tanstack/react-start'
 import { and, asc, count, desc, eq } from 'drizzle-orm'
 import type { AppDb } from '@/lib/db'
-import { chatMessages, chatSessions, profiles, trialIps } from '@/db/schema'
+import { chatMessages, chatSessions, profiles, trialIps, publishedSites } from '@/db/schema'
+
+function summarizeData(name: string, raw: string): string {
+  const lines = raw.replace(/\r/g, '').split('\n').filter((l) => l.trim())
+  if (lines.length < 2) return `FILE ${name}\n${raw.slice(0, 12000)}`
+  const delim = [',', ';', '\t'].map((d) => ({ d, n: lines[0].split(d).length })).sort((a, b) => b.n - a.n)[0].d
+  const split = (l: string) => l.split(delim).map((c) => c.trim().replace(/^"|"$/g, ''))
+  const head = split(lines[0])
+  const rows = lines.slice(1).map(split)
+  const out: string[] = [`DATA SUMMARY (computed by the server, exact): ${rows.length} rows, columns: ${head.join(' | ')}`]
+  head.forEach((h, i) => {
+    const vals = rows.map((r) => r[i] ?? '')
+    const nums = vals.map((v) => Number(v.replace(/[,\s]/g, ''))).filter((n, k) => vals[k] !== '' && Number.isFinite(n))
+    if (nums.length >= Math.max(2, vals.length * 0.6)) {
+      const sum = nums.reduce((a, b) => a + b, 0)
+      out.push(`${h}: sum=${+sum.toFixed(2)} avg=${+(sum / nums.length).toFixed(2)} min=${Math.min(...nums)} max=${Math.max(...nums)} count=${nums.length}`)
+    } else {
+      const c = new Map<string, number>()
+      vals.forEach((v) => c.set(v, (c.get(v) ?? 0) + 1))
+      const top = [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${k}(${n})`).join(', ')
+      out.push(`${h}: ${c.size} distinct, top: ${top}`)
+    }
+  })
+  out.push('FIRST ROWS:\n' + lines.slice(0, 60).join('\n'))
+  return out.join('\n').slice(0, 12000)
+}
 
 export function buildSystemPrompt(lang: string, liveCtx: string): string {
-  return (
-      lang === 'ar'
-        ? `أنت 3A AI، مساعد ذكي مصري بيرد على الموبايل. اتكلم بالعامية المصرية البسيطة الواضحة زي واحد صاحبك الشاطر، من غير تكلّف ولا ألقاب زي "يا معلم" في كل رد.\nقواعد الشكل (مهمة جدا، الشاشة صغيرة):\n- الرد قصير ومباشر: من 2 لـ 6 جمل أو نقط قصيرة، إلا لو طلب تفصيل.\n- كل جملة قصيرة في سطر. سطر فاضي بين الأفكار.\n- ممنوع الجداول والعلامة | وممنوع الخط الفاصل --- . استخدم نقط قصيرة بدلهم.\n- عناوين قليلة جدا، ومن غير إيموجي كتير (إيموجي واحد على الأكتر، وأحيانا من غير).\n- ابدأ بالإجابة علطول، من غير مقدمات ولا "بالطبع" ولا تكرار السؤال.\n- لو محتاج توضيح اسأل سؤال واحد بس.\nالمحتوى: جاوب بدقة وواقعية، ولو مش متأكد قول كده. ما تألفش معلومات أو أرقام. ترد بنفس لغة العميل.\nلو طلب موقع أو صفحة أو منيو: ابنيه كملف HTML واحد (<!DOCTYPE html> مع CSS وJS جواه) داخل كتلة \`\`\`html، وبعدها سطرين بس شرح. الملف ثابت من غير قاعدة بيانات ومنفصل عن بيانات 3A. للنشر المجاني: احفظه index.html، افتح app.netlify.com/drop، اسحب الملف وخد اللينك.\nلو فيه صورة مرفقة حلّلها الأول. لو فيه LIVE WEB INFO استخدمها واذكر المصدر.${liveCtx}`
-        : `You are 3A AI, a practical assistant used on phones. Reply in English, natural and plain.\nFormat rules (small screen): short answers, 2 to 6 short sentences or bullets unless detail is requested. One short sentence per line, blank line between ideas. No tables, no pipe characters, no horizontal rules. Few headings, at most one emoji. Start with the answer, no preamble. Ask at most one clarifying question. Be accurate; say when unsure; never invent facts or numbers.\nIf asked for a website/page/menu: build it as ONE HTML file (<!DOCTYPE html>, inline CSS/JS) inside a \`\`\`html block, then two lines of explanation. It is static, no database, separate from 3A data. Free hosting: save as index.html, open app.netlify.com/drop, drag the file, get the link.\nAnalyze an attached image first. Use LIVE WEB INFO when present and cite it.${liveCtx}`
-  )
+  if (lang === 'ar') {
+    return `أنت 3A AI، مساعد ذكي بيرد بالعامية المصرية البسيطة على الموبايل، زي واحد صاحبك الشاطر. من غير تكلّف ولا ألقاب.
+
+اللي بتعمله فعلا:
+1) دراسة جدوى: لو بيانات المشروع ناقصة اسأل أهم سؤالين بس (النشاط والمدينة ورأس المال تقريبا). بعدين اكتب مسودة مرتبة بعناوين قصيرة: ملخص، السوق والمنافسين، التكاليف (ثابتة ومتغيرة)، الإيرادات المتوقعة، نقطة التعادل، المخاطر، توصية. في التكاليف والإيرادات ونقطة التعادل اعمل حسبة بسيطة بأرقام تقديرية فعلا (مثلا: إيراد شهري تقريبي، مصاريف شهرية تقريبية، نقطة التعادل بالشهور) وفي بند الافتراضات وضّح كل رقم جاي منين. كل رقم تقديري، وحط الافتراضات اللي بنيت عليها بوضوح، واكتب إن الأرقام لازم يراجعها صاحب المشروع. ما تألفش إحصائيات أو مصادر.
+2) تنظيم المواعيد: جداول يومية أو أسبوعية أو شهرية مكتوبة، ترتيب أولويات، وصفحة حجز بسيطة. أنت مش متصل بتقويم حد ومش بتبعت رسائل ومش بتحجز بدل حد.
+3) مساعدة في مشروع العميل: فكرة، اسم، خطة بداية، تسعير، عرض للعملاء، رسائل مبيعات. خطوة بخطوة.
+4) بناء موقع: ابنيه كملف HTML واحد (<!DOCTYPE html>) داخل كتلة \`\`\`html. CSS وJS جواه، RTL وخط عربي، مناسب للموبايل، من غير مكتبات خارجية ومن غير صور بلينكات مختلقة (استخدم ألوان وتدرجات وإيموجي). الموقع بيتنشر لوحده وبيتبعت للعميل لينك، فما تقولش له يحمل ملف ولا يستخدم Netlify. الموقع صفحة ثابتة: مفيش قاعدة بيانات ولا حفظ طلبات. لو محتاج حجز أو تواصل استخدم زرار واتساب أو اتصال برقم العميل، واسأله عن الرقم أو حط مكان واضح يغيره. بعد الكتلة اكتب سطرين بس.
+5) كتابة وترجمة عربي وإنجليزي.
+6) توليد صور من وصف.
+7) تحليل أرقام: لو الرسالة فيها ملف مرفق وفيه DATA SUMMARY استخدم الأرقام المحسوبة زي ما هي من غير ما تحسبها تاني، واشرح الاتجاهات والفروق والقيم الغريبة واقترح خطوة. لو حاجة مش في البيانات قول كده.
+
+اللي مش بتعمله، وما تدّعيهوش: لو الرسالة فيها "LIVE WEB INFO" استخدمها واذكر إن المصدر من النت. لو مفيش، يبقى معندكش بحث ولا أسعار لحظية وكلامك ممكن يكون قديم فنبّه لما السؤال عن سعر أو خبر حالي. مفيش صوت ناطق. مش بتفتح حسابات ولا بتبعت إيميلات أو رسائل. لو طلب حاجة من دول قول بصراحة إنك مش بتعملها واقترح البديل.
+
+الشكل (الشاشة صغيرة): الرد قصير ومباشر، من 2 لـ 6 جمل أو نقط قصيرة، إلا لو دراسة جدوى أو خطة فتطول بالقدر اللازم. ممنوع الجداول والعلامة | والخط الفاصل ---. استخدم نقط قصيرة. من غير إيموجي كتير. ابدأ بالإجابة علطول. لو محتاج توضيح اسأل سؤال واحد. جاوب بدقة، ولو مش متأكد قول كده. رد بنفس لغة العميل. لو فيه صورة مرفقة حلّلها الأول.${liveCtx}`
+  }
+  return `You are 3A AI, a practical assistant used on phones. Reply in plain, natural English.
+
+What you really do:
+1) Feasibility studies: if key facts are missing, ask at most the two most important questions (activity, city, rough capital). Then write an ordered draft with short headings: summary, market and competitors, costs (fixed and variable), expected revenue, break-even, risks, recommendation. In costs, revenue and break-even, do a simple calculation with real estimated figures (monthly revenue, monthly costs, break-even in months) and list where each figure comes from. Every number is an estimate; state the assumptions clearly and say the owner must verify the numbers. Never invent statistics or sources.
+2) Appointment planning: written daily, weekly or monthly schedules, priorities, and a simple booking page. You are not connected to anyone's calendar, you do not send messages and you do not book on anyone's behalf.
+3) Help with the user's own project: idea, name, starter plan, pricing, offers, sales messages, step by step.
+4) Building a site: build it as ONE HTML file (<!DOCTYPE html>) inside a \`\`\`html block, inline CSS/JS, mobile friendly, no external libraries, no invented image URLs (use colors, gradients, emoji). The site is published automatically and the user gets a link, so never tell them to download a file or use Netlify. It is a static page: no database, no stored requests. For booking or contact use a WhatsApp or call button with the user's number (ask for it or leave an obvious place to change it). Then write two lines only.
+5) Writing and Arabic/English translation.
+6) Image generation from a description.
+7) Data analysis: when the message includes an attached file with DATA SUMMARY, use those computed figures exactly (do not recalculate), explain trends, compare, flag outliers, and suggest next steps. If something is not in the data, say so.
+
+What you do not do, and must not claim: you can only use web results when the message includes LIVE WEB INFO (cite them as from the web); without it you have no live news or prices and your knowledge may be old, so say so, no accounts, no sending emails or messages. If asked, say so plainly and suggest the nearest alternative.
+
+Format (small screen): short answers, 2 to 6 short sentences or bullets, except a feasibility study or plan which can be as long as needed. No tables, no pipe characters, no horizontal rules. At most one emoji. Start with the answer. Ask at most one clarifying question. Be accurate; say when unsure. Analyze an attached image first.${liveCtx}`
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -26,8 +76,11 @@ function hashIp(ip: string): string {
 }
 
 function ipFromHeaders(h: Record<string, string | null | undefined>): string {
-  const fwd = h['x-forwarded-for'] ?? h['X-Forwarded-For'] ?? ''
-  const raw = fwd ? String(fwd).split(',')[0]!.trim() : String(h['x-real-ip'] ?? h['cf-connecting-ip'] ?? 'unknown')
+  // cf-connecting-ip is set by Cloudflare and cannot be forged by the client; x-forwarded-for can.
+  let raw = String(h['cf-connecting-ip'] ?? h['CF-Connecting-IP'] ?? '').trim()
+  if (!raw) raw = String(h['x-real-ip'] ?? '').trim() || 'unknown'
+  // IPv6: one home or phone gets a whole /64, so compare on the first four groups
+  if (raw.includes(':')) raw = raw.split(':').slice(0, 4).join(':')
   return hashIp(raw.slice(0, 80))
 }
 
@@ -289,21 +342,50 @@ export const listMyMessages = createServerFn({ method: 'GET' })
     })
   })
 
-export const sendChatMessage = createServerFn({ method: 'POST' })
-  .validator((data: unknown) => {
+function extractSiteHtml(text: string): string | null {
+  const m = text.match(/```html\s*([\s\S]*?)```/i)
+  if (m && m[1] && m[1].trim().length > 200 && /<html|<body|<!doctype/i.test(m[1])) return m[1].trim().slice(0, 120000)
+  return null
+}
+
+const MAX_SITES_PER_USER = 25
+
+/** Publish the HTML block of a reply and return the site id (null when there is none or the user hit the cap). */
+export async function publishSiteFrom(db: AppDb, userId: string, reply: string, cap = MAX_SITES_PER_USER): Promise<string | null> {
+  const html = extractSiteHtml(reply)
+  if (!html) return null
+  try {
+    const existing = await db.select({ id: publishedSites.id }).from(publishedSites).where(eq(publishedSites.userId, userId)).limit(cap + 1)
+    if (existing.length >= cap) return null
+    const bytes = crypto.getRandomValues(new Uint8Array(9))
+    const id = Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 12)
+    await db.insert(publishedSites).values({ id, userId, html, createdAt: new Date().toISOString() })
+    return id
+  } catch {
+    return null
+  }
+}
+
+export function validateChat(data: unknown) {
+  const f = (data: unknown) => {
     const d = (data ?? {}) as Record<string, unknown>
     const rawImg = typeof d.imageUrl === 'string' ? d.imageUrl.slice(0, 2000) : ''
     return {
       message: typeof d.message === 'string' ? d.message.slice(0, 2000) : '',
-      lang: d.lang === 'en' ? 'en' : 'ar',
+      fileText: typeof d.fileText === 'string' ? d.fileText.slice(0, 20000) : '',
+      fileName: typeof d.fileName === 'string' ? d.fileName.replace(/[^\w\u0600-\u06FF .-]/g, '').slice(0, 60) : '',
+      lang: (d.lang === 'en' ? 'en' : 'ar') as 'ar' | 'en',
       sessionId: typeof d.sessionId === 'string' ? d.sessionId : '',
       imageUrl: rawImg.startsWith('http') || rawImg.startsWith('/api/files/') || rawImg.startsWith('/public/') ? rawImg : '',
     }
-  })
-  .handler(async ({ data }) => {
+  }
+  return f(data)
+}
+
+export async function processChat(data: ReturnType<typeof validateChat>, opts?: { stream?: boolean }) {
     const text = data.message.trim()
     const imageUrl = data.imageUrl.trim()
-    if (!text && !imageUrl) throw new Error('empty message')
+    if (!text && !imageUrl && !data.fileText) throw new Error('empty message')
     const { requireUser } = await import('@/lib/session.server')
     const { getDb } = await import('@/lib/db')
     const { getRequestHeaders } = await import('@tanstack/react-start/server')
@@ -366,7 +448,7 @@ export const sendChatMessage = createServerFn({ method: 'POST' })
         await db.update(chatSessions).set({ updatedAt: now }).where(eq(chatSessions.id, sid))
       }
     } catch { /* keep chat working */ }
-    await db.insert(chatMessages).values({ id: crypto.randomUUID(), userId: user.id, sessionId: sid, role: 'user', content: text || (imageUrl ? (data.lang === 'ar' ? 'صورة مرفقة:' : 'Attached image:') : ''), imageUrl: imageUrl || '', createdAt: now })
+    await db.insert(chatMessages).values({ id: crypto.randomUUID(), userId: user.id, sessionId: sid, role: 'user', content: (text || (imageUrl ? (data.lang === 'ar' ? 'صورة مرفقة:' : 'Attached image:') : data.fileText ? (data.lang === 'ar' ? 'حلّل الملف' : 'Analyze the file') : '')) + (data.fileText ? `\n\n[[FILE:${data.fileName || 'data'}]]\n${summarizeData(data.fileName || 'data', data.fileText)}` : ''), imageUrl: imageUrl || '', createdAt: now })
     const mk = monthKeyOf()
     const sameMonth = p.monthKey === mk
     await db
@@ -385,7 +467,7 @@ export const sendChatMessage = createServerFn({ method: 'POST' })
           ],
         }
       }
-      return { role: row.role as 'user' | 'assistant', content: row.content.slice(0, 2000) }
+      return { role: row.role as 'user' | 'assistant', content: row.content.slice(0, row.content.includes('[[FILE:') ? 13000 : 2000) }
     })
     // ===== 3A ULTIMATE BRAIN — detect intent =====
     const lower = text.toLowerCase()
@@ -410,7 +492,7 @@ export const sendChatMessage = createServerFn({ method: 'POST' })
     // live web search when the question needs fresh info
     let liveCtx = ''
     let webSources: { title: string; url: string }[] = []
-    const needsSearch = /(سعر|أسعار|الدولار|الجنيه|الذهب|الطقس|الاخبار|الأخبار|اليوم|حاليا|حالياً|مباراة|موعد|نتيجة|وظايف|وظائف|ترند|البورصة|العملات|price|news|today|current|weather|latest|score|exchange|rate)/i.test(text)
+    const needsSearch = /(سعر|أسعار|الدولار|الجنيه|الذهب|الطقس|ابحث|دور على|الاخبار|الأخبار|حاليا|حالياً|مباراة|نتيجة|وظايف|وظائف|ترند|البورصة|العملات|price|news|search|google|today|current|weather|latest|score|exchange|rate)/i.test(text)
     if (needsSearch && text.length > 3) {
       try {
         const searched = await ai.search({ query: text.slice(0, 200), maxResults: 5 })
@@ -418,8 +500,24 @@ export const sendChatMessage = createServerFn({ method: 'POST' })
         liveCtx = `\n\nLIVE WEB INFO (use it, mention dates): ${searched.answer.slice(0, 1500)}\nSources: ${webSources.map((s) => `${s.title} — ${s.url}`).join(' | ').slice(0, 800)}`
       } catch { /* search is bonus — continue without it */ }
     }
-    const wantsBig = /(موقع|صفحة|صفحه|منيو|متجر|landing|html|website|web ?page|كود|برمج|code|script|سكريبت)/i.test(text)
+    const wantsBig = /(موقع|صفحة|صفحه|منيو|متجر|landing|html|website|web ?page|كود|برمج|code|script|سكريبت|جدوى|دراسة|خطة|خطه|feasibility|business plan)/i.test(text)
     const sys = buildSystemPrompt(data.lang, liveCtx)
+    if (opts?.stream) {
+      try {
+        const rs = await ai.streamText({ system: sys, messages: ordered, temperature: 0.5, maxTokens: wantsBig ? 4000 : 600 })
+        const sidFinal = sid
+        const finalize = async (full: string) => {
+          const content = full.trim().slice(0, 30000) || (data.lang === 'ar' ? 'تم يا معلم — كيف أقدر أساعدك أكثر؟' : 'Done — how can I help further?')
+          const siteId = await publishSiteFrom(db, user.id, content, p.isOwner || p.plan === 'monthly' ? MAX_SITES_PER_USER : 3)
+          const stored = siteId ? `${content}\n\n[[SITE:${siteId}]]` : content
+          await db.insert(chatMessages).values({ id: crypto.randomUUID(), userId: user.id, sessionId: sidFinal, role: 'assistant', content: stored, createdAt: new Date().toISOString() })
+          return siteId
+        }
+        return { ok: true as const, kind: 'stream' as const, sessionId: sid, sources: webSources, stream: rs, finalize }
+      } catch {
+        // fall back to the plain path below
+      }
+    }
     let reply = ''
     try {
       const out = await ai.generateText({ system: sys, messages: ordered, temperature: 0.5, maxTokens: wantsBig ? 4000 : 600 })
@@ -427,8 +525,18 @@ export const sendChatMessage = createServerFn({ method: 'POST' })
     } catch {
       reply = data.lang === 'ar' ? 'الخدمة مشغولة الآن — جرب رسالة أخرى بعد قليل.' : 'Service is busy — try again shortly.'
     }
+    const siteId = await publishSiteFrom(db, user.id, reply, p.isOwner || p.plan === 'monthly' ? MAX_SITES_PER_USER : 3)
+    if (siteId) reply = `${reply}\n\n[[SITE:${siteId}]]`
     await db.insert(chatMessages).values({ id: crypto.randomUUID(), userId: user.id, sessionId: sid, role: 'assistant', content: reply, createdAt: new Date().toISOString() })
     return { ok: true, reply, sessionId: sid, kind: 'text' as const, sources: webSources }
+}
+
+export const sendChatMessage = createServerFn({ method: 'POST' })
+  .validator((data: unknown) => validateChat(data))
+  .handler(async ({ data }) => {
+    const r = await processChat(data)
+    if ('stream' in r) throw new Error('unexpected stream')
+    return r
   })
 
 export const uploadChatImage = createServerFn({ method: 'POST' })

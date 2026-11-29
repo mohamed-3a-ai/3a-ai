@@ -29,7 +29,7 @@ function SubscribePage() {
       <div dir="rtl" className="flex min-h-screen items-center justify-center bg-[#070A12] p-6 text-center text-white">
         <div>
           <p className="text-white/70">سجّل الدخول أولا عشان تشترك.</p>
-          <Link to="/login" className="gold-btn mt-4 inline-block rounded-full px-5 py-2.5 font-bold">دخول</Link>
+          <a href="/login?next=/subscribe" className="gold-btn mt-4 inline-block rounded-full px-5 py-2.5 font-bold">دخول</a>
         </div>
       </div>
     )

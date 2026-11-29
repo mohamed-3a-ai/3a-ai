@@ -13,7 +13,17 @@ export const Route = createFileRoute('/api/files/$')({
         const key = decodeURIComponent(params._splat ?? '')
         if (!key) return new Response('Not found', { status: 404 })
         const isPublic = key.startsWith('public/')
-        if (!isPublic && !(await currentUser())) return new Response('Sign in to access this file', { status: 401 })
+        const me = isPublic ? null : await currentUser()
+        if (!isPublic && !me) return new Response('Sign in to access this file', { status: 401 })
+        if (key.startsWith('receipts/')) {
+          // payment receipts: owner only
+          const { getDb } = await import('@/lib/db')
+          const { profiles } = await import('@/db/schema')
+          const { eq } = await import('drizzle-orm')
+          const db = await getDb()
+          const prof = await db.select().from(profiles).where(eq(profiles.userId, (me as { id: string }).id)).get()
+          if (!prof || !(prof.isOwner || prof.plan === 'owner')) return new Response('Not found', { status: 404 })
+        }
         let file
         try {
           file = await storage.get(key)

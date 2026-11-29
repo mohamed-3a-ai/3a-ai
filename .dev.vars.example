@@ -1,7 +1,4 @@
-# Copy to .dev.vars for local development (never commit .dev.vars). On Cloudflare use `wrangler secret put NAME`.
-BETTER_AUTH_SECRET=change-me-to-a-long-random-string
+BETTER_AUTH_SECRET=
 OWNER_EMAIL=
-# Optional
-# BETTER_AUTH_URL=http://localhost:3000
-# RESEND_API_KEY=
-# EMAIL_FROM=3A AI <noreply@yourdomain.com>
+# Optional: free web search key from tavily.com
+# TAVILY_API_KEY=
