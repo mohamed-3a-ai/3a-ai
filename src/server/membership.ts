@@ -262,6 +262,11 @@ export const getMyMembership = createServerFn({ method: 'GET' }).handler(async (
     ipHash = 'unknown'
   }
   const p = await ensureProfile(db, user.id, user.email, user.name, ipHash)
+  const { isClientMode, clientState } = await import('@/server/license')
+  if (await isClientMode()) {
+    const st = await clientState(db)
+    return { ...p, phase: (st.locked ? 'expired' : st.licensed ? 'subscribed' : 'trial') as 'expired' | 'subscribed' | 'trial', trialHoursLeft: st.trialHoursLeft, messagesLeft: 999, reusedIp: false }
+  }
   // حساب محظور (رقم وهمي أو جهاز استهلك تجربته): انتهت — بلا تجربة نهائيا.
   if (p.plan === 'blocked' && !p.isOwner) {
     return { ...p, phase: 'expired' as const, trialHoursLeft: 0, messagesLeft: 0, reusedIp: true }
@@ -399,7 +404,11 @@ export async function processChat(data: ReturnType<typeof validateChat>, opts?: 
       ipHash = 'unknown'
     }
     const p = await ensureProfile(db, user.id, user.email, user.name, ipHash)
-    if (!p.isOwner) {
+    const { isClientMode: clientModeOn, clientState: readClientState } = await import('@/server/license')
+    if (await clientModeOn()) {
+      const st = await readClientState(db)
+      if (st.locked) throw new Error(data.lang === 'ar' ? 'انتهت التجربة. اشترك وادخل كود التفعيل من صفحة الاشتراك.' : 'Trial ended. Subscribe and enter your activation code.')
+    } else if (!p.isOwner) {
       // رقم وهمي أو جهاز محظور: لا إرسال مجاني أبدا.
       if (p.plan === 'blocked') {
         throw new Error(

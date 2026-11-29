@@ -25,9 +25,18 @@ export const Route = createFileRoute('/owner')({
   component: OwnerPage,
 })
 
+function waLink(phone: string, code: string) {
+  let d = phone.replace(/[^0-9]/g, '')
+  if (d.startsWith('00')) d = d.slice(2)
+  else if (d.startsWith('0')) d = '20' + d.slice(1)
+  const text = code ? `تم تفعيل اشتراكك 30 يوم. كود التفعيل لنسختك:\n${code}` : 'تم تفعيل اشتراكك 30 يوم. اتفضل ارجع للشات.'
+  return `https://wa.me/${d}?text=${encodeURIComponent(text)}`
+}
+
 function OwnerPage() {
   const data = Route.useLoaderData()
   const [pendingKey, setPendingKey] = useState<string | null>(null)
+  const [q, setQ] = useState('')
   const setPlan = useAction((args: { userId: string; plan: 'trial' | 'monthly' | 'blocked' }) =>
     setUserPlan({ data: args }),
     {
@@ -126,8 +135,10 @@ function OwnerPage() {
                   <a href={r.receiptUrl} target="_blank" rel="noreferrer"><img src={r.receiptUrl} alt="إيصال" className="h-20 w-20 rounded-xl object-cover" /></a>
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{r.name || '—'}</p>
-                    <p className="text-xs text-white/60" dir="ltr">{r.phone}</p>
+                    <p className="text-xs text-white/60" dir="ltr">واتساب: {r.phone}</p>
                     <p className="text-xs text-white/40" dir="ltr">{r.createdAt.slice(0, 16).replace('T', ' ')}</p>
+                    {r.status === 'done' && r.phone ? <a href={waLink(r.phone, r.licenseCode)} target="_blank" rel="noreferrer" className="mt-1 inline-block rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white">ابعت الكود واتساب</a> : null}
+                    {r.installId ? <p className="text-xs text-[#F3DD9A]" dir="ltr">نسخة عميل: {r.installId}{r.status === 'done' ? ' — الكود اتولّد وظاهر للعميل' : ''}</p> : null}
                     <p className="mt-1 text-xs">{r.status === 'pending' ? '🆕 جديد — قيد المراجعة' : r.status === 'done' ? 'تم التفعيل' : 'مرفوض'}</p>
                   </div>
                 </div>
@@ -145,16 +156,18 @@ function OwnerPage() {
         </section>
 
         <section className="rounded-3xl border border-white/10 bg-white/[.02] p-5">
-          <h2 className="text-lg font-black">المشتركون (20 الأحدث)</h2>
-          <p className="mt-1 text-xs text-white/50">فعّل الاشتراك الشهري لأي عميل انتهت تجربته من هنا — حسابك كمالك يبقى بلا حدود دائما.</p>
+          <h2 className="text-lg font-black">كل الحسابات ({s.recentUsers.length}) — مجاني ومدفوع</h2>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="ابحث بالاسم أو رقم الموبايل" className="mt-3 w-full rounded-2xl border border-white/15 bg-black/20 p-3 text-sm outline-none" />
+          <p className="mt-1 text-xs text-white/50">ابحث عن العميل بالاسم أو الرقم واضغط الزرار الشهري لتفعيل 30 يوم (ولو عنده نسخة مربوطة بيتولّد كود التفعيل لها). المجانيين كمان ظاهرين — حسابك كمالك يبقى بلا حدود دائما.</p>
           <div className="mt-4 space-y-2">
-            {s.recentUsers.map((u) => (
+            {s.recentUsers.filter((u) => !q.trim() || `${u.name} ${u.email}`.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 60).map((u) => (
               <div key={u.userId} className="flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 p-3 text-sm">
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{u.name || u.email}</p>
-                  <p className="truncate text-xs text-white/50" dir="ltr">{u.email} • {u.plan}{u.isOwner ? ' • مالك' : ''}</p>
+                  <p className="truncate text-xs text-white/50" dir="ltr">{u.email} • {u.plan}{u.isOwner ? ' • مالك' : ''}{u.plan === 'monthly' && u.planExpiresAt ? ` • لحد ${u.planExpiresAt.slice(0, 10)}` : ''}{u.installId ? ` • نسخة ${u.installId}` : ''}{u.whatsapp ? ` • واتساب ${u.whatsapp}` : ''}</p>
                 </div>
-                <div className="flex gap-1.5 text-xs font-bold">
+                <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+                  {u.whatsapp ? <a href={waLink(u.whatsapp, u.lastCode)} target="_blank" rel="noreferrer" className="rounded-full bg-emerald-600 px-3 py-1.5 text-white">واتساب</a> : null}
                   <button type="button" disabled={setPlan.pending && pendingKey === `${u.userId}:monthly`} onClick={() => { setPendingKey(`${u.userId}:monthly`); setPlan.run({ userId: u.userId, plan: 'monthly' }) }} className="rounded-full bg-emerald-500/15 px-3 py-1.5 text-emerald-300 disabled:opacity-60">{setPlan.pending && pendingKey === `${u.userId}:monthly` ? '…' : 'شهري'}</button>
                   <button type="button" disabled={setPlan.pending && pendingKey === `${u.userId}:trial`} onClick={() => { setPendingKey(`${u.userId}:trial`); setPlan.run({ userId: u.userId, plan: 'trial' }) }} className="rounded-full bg-white/10 px-3 py-1.5 disabled:opacity-60">{setPlan.pending && pendingKey === `${u.userId}:trial` ? '…' : 'تجربة'}</button>
                   <button type="button" disabled={setPlan.pending && pendingKey === `${u.userId}:blocked`} onClick={() => { setPendingKey(`${u.userId}:blocked`); setPlan.run({ userId: u.userId, plan: 'blocked' }) }} className="rounded-full bg-red-500/15 px-3 py-1.5 text-red-300 disabled:opacity-60">{setPlan.pending && pendingKey === `${u.userId}:blocked` ? '…' : 'حظر'}</button>

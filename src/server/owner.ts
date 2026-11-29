@@ -56,7 +56,13 @@ export const ownerStats = createServerFn({ method: 'GET' }).handler(async () => 
   const monthly = await db.select({ c: count() }).from(profiles).where(eq(profiles.plan, 'monthly'))
   const leadsCount = await db.select({ c: count() }).from(leads)
   const msgs = await db.select({ c: count() }).from(chatMessages)
-  const recentUsers = await db.select().from(profiles).orderBy(desc(profiles.createdAt)).limit(20)
+  const recentUsers = await db.select().from(profiles).orderBy(desc(profiles.createdAt)).limit(500)
+  const { paymentRequests } = await import('@/db/schema')
+  const reqs = (await db.select().from(paymentRequests).orderBy(desc(paymentRequests.createdAt)).limit(500)) as { userId: string; installId: string; phone: string; licenseCode: string }[]
+  const lastReq = new Map<string, { phone: string; licenseCode: string }>()
+  for (const r of reqs) if (!lastReq.has(r.userId)) lastReq.set(r.userId, { phone: r.phone, licenseCode: r.licenseCode })
+  const installByUser = new Map<string, string>()
+  for (const r of reqs) if (r.installId && !installByUser.has(r.userId)) installByUser.set(r.userId, r.installId)
   const recentLeads = await db.select().from(leads).orderBy(desc(leads.createdAt)).limit(20)
   return {
     totalUsers: num(users),
@@ -64,7 +70,7 @@ export const ownerStats = createServerFn({ method: 'GET' }).handler(async () => 
     monthly: num(monthly),
     leads: num(leadsCount),
     messages: num(msgs),
-    recentUsers,
+    recentUsers: recentUsers.map((u) => ({ ...u, installId: installByUser.get(u.userId) ?? '', whatsapp: lastReq.get(u.userId)?.phone ?? '', lastCode: lastReq.get(u.userId)?.licenseCode ?? '' })),
     recentLeads,
   }
 })
@@ -87,5 +93,15 @@ export const setUserPlan = createServerFn({ method: 'POST' })
       .update(profiles)
       .set({ plan: data.plan, trialStartedAt: data.plan === 'trial' ? now : '', messagesCount: 0, planExpiresAt: data.plan === 'monthly' ? new Date(Date.now() + 30 * 86400000).toISOString() : '' })
       .where(eq(profiles.userId, data.userId))
+    if (data.plan === 'monthly') {
+      const { paymentRequests } = await import('@/db/schema')
+      const { issueCode } = await import('@/server/license')
+      const last = (await db.select().from(paymentRequests).where(eq(paymentRequests.userId, data.userId)).orderBy(desc(paymentRequests.createdAt)).limit(10)) as { id: string; installId: string }[]
+      const withInstall = last.find((r) => r.installId)
+      if (withInstall) {
+        const code = await issueCode(withInstall.installId, 30)
+        await db.update(paymentRequests).set({ licenseCode: code, status: 'done' }).where(eq(paymentRequests.id, withInstall.id))
+      }
+    }
     return { ok: true }
   })

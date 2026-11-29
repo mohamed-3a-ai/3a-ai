@@ -69,6 +69,8 @@ export const paymentRequests = sqliteTable('payment_requests', {
   phone: text('phone').notNull().default(''),
   receiptUrl: text('receipt_url').notNull().default(''),
   status: text('status').notNull().default('pending'),
+  installId: text('install_id').notNull().default(''),
+  licenseCode: text('license_code').notNull().default(''),
   createdAt: text('created_at').notNull(),
 })
 

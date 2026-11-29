@@ -6,6 +6,7 @@
   "main": "@tanstack/react-start/server-entry",
   "observability": { "enabled": true },
   "ai": { "binding": "AI" },
+  "vars": { "APP_MODE": "client", "OWNER_URL": "https://3a-ai.mohamed-3a.workers.dev" },
   "d1_databases": [
     {
       "binding": "DB",
