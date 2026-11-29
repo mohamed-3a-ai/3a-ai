@@ -380,7 +380,12 @@ function SubscriberApp() {
 
   const { member } = data
   const ar = lang === 'ar'
-  const trialLabel = member.isOwner
+  const lifetime = member.plan === 'lifetime'
+  const trialLabel = lifetime
+    ? ar
+      ? 'اشتراك دائم • بلا حدود'
+      : 'Lifetime • unlimited'
+    : member.isOwner
     ? ar
       ? 'حساب المالك — بلا حدود وبدون انتهاء'
       : 'Owner account — unlimited, never expires'
@@ -390,7 +395,7 @@ function SubscriberApp() {
         : `Free trial — ${member.trialHoursLeft}h left • ${member.messagesLeft} messages`
       : member.phase === 'subscribed'
         ? ar
-          ? `اشتراك شهري — متبقٍ ${member.messagesLeft} رسالة هذا الشهر`
+          ? `اشتراك شهري • ${member.messagesLeft} رسالة`
           : `Monthly plan — ${member.messagesLeft} messages left this month`
         : ar
           ? 'انتهت التجربة — اطلب الاشتراك الشهري للمتابعة'
@@ -584,38 +589,38 @@ function SubscriberApp() {
   return (
     <div dir={ar ? 'rtl' : 'ltr'} className="min-h-screen bg-[#070A12] text-[#F5F2E8]">
       <header className="sticky top-0 z-10 border-b border-white/10 bg-[#070A12]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3">
+        <div className="mx-auto flex max-w-3xl items-center gap-1.5 px-2 py-2.5 sm:gap-2 sm:px-4 sm:py-3">
           <button
             type="button"
             onClick={() => setDrawer(true)}
-            className="rounded-full border border-white/15 p-2 text-white/80"
+            className="shrink-0 rounded-full border border-white/15 p-2 text-white/80"
             aria-label={ar ? 'السجل' : 'History'}
           >
             <Menu className="h-4 w-4" />
           </button>
           <div aria-label="3A AI" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#E8C86A]/60 bg-gradient-to-br from-[#F3DD9A] via-[#E8C86A] to-[#9A7B2E] text-sm font-black text-[#070A12] shadow">3A</div>
-          <div className="min-w-0">
-            <p className="font-black leading-tight">3A AI</p>
-            <Link to="/subscribe" className="block truncate text-[11px] text-white/50 underline decoration-dotted">{trialLabel}{member.phase === 'expired' ? (ar ? ' — اشترك' : ' — subscribe') : ''}</Link>
+          <div className="min-w-0 flex-1">
+            <p className="whitespace-nowrap font-black leading-tight">3A AI</p>
+            <Link to="/subscribe" className="line-clamp-2 text-[10px] leading-tight text-white/50 underline decoration-dotted">{trialLabel}{member.phase === 'expired' ? (ar ? ' — اشترك' : ' — subscribe') : ''}</Link>
           </div>
-          {member.phase !== 'owner' ? (
-            <Link to="/subscribe" className="ms-auto gold-btn rounded-full px-3 py-1.5 text-xs font-black">{member.phase === 'subscribed' ? (ar ? 'جدّد' : 'Renew') : ar ? 'اشترك' : 'Subscribe'}</Link>
+          {member.phase !== 'owner' && !lifetime ? (
+            <Link to="/subscribe" className="gold-btn shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-black">{member.phase === 'subscribed' ? (ar ? 'جدّد' : 'Renew') : ar ? 'اشترك' : 'Subscribe'}</Link>
           ) : null}
-          <button type="button" onClick={handleNewChat} className={`${member.phase !== 'owner' ? '' : 'ms-auto '}flex items-center gap-1 rounded-full border border-[#E8C86A]/40 px-3 py-1.5 text-xs font-bold text-[#F3DD9A]`} title={ar ? 'محادثة جديدة' : 'New chat'}>
+          <button type="button" onClick={handleNewChat} className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#E8C86A]/40 px-2.5 py-1.5 text-xs font-bold text-[#F3DD9A]" aria-label={ar ? 'محادثة جديدة' : 'New chat'} title={ar ? 'محادثة جديدة' : 'New chat'}>
             <Plus className="h-3.5 w-3.5" />
-            {ar ? 'جديد' : 'New'}
+            <span className="hidden min-[420px]:inline">{ar ? 'جديد' : 'New'}</span>
           </button>
-          <button type="button" onClick={() => setLang(ar ? 'en' : 'ar')} className="flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-xs font-bold">
+          <button type="button" onClick={() => setLang(ar ? 'en' : 'ar')} className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/15 px-2.5 py-1.5 text-xs font-bold">
             <Globe className="h-3.5 w-3.5" />
             {ar ? 'EN' : 'عربي'}
           </button>
           {member.isOwner ? (
-            <Link to="/owner" className="flex items-center gap-1 rounded-full bg-[#E8C86A]/15 px-3 py-1.5 text-xs font-bold text-[#F3DD9A]">
+            <Link to="/owner" className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-[#E8C86A]/15 px-2.5 py-1.5 text-xs font-bold text-[#F3DD9A]" aria-label={ar ? 'المالك' : 'Owner'}>
               <Crown className="h-3.5 w-3.5" />
-              {ar ? 'المالك' : 'Owner'}
+              <span className="hidden min-[420px]:inline">{ar ? 'المالك' : 'Owner'}</span>
             </Link>
           ) : null}
-          <button type="button" onClick={() => logout.run()} className="rounded-full border border-white/15 p-2" aria-label="logout">
+          <button type="button" onClick={() => logout.run()} className="shrink-0 rounded-full border border-white/15 p-2" aria-label="logout">
             <LogOut className="h-4 w-4" />
           </button>
         </div>
@@ -829,12 +834,12 @@ function SubscriberApp() {
           <p className="mx-auto mb-2 max-w-3xl text-center text-xs text-white/50">{ar ? 'بحوّل الفويس لنص…' : 'Transcribing voice…'}</p>
         ) : null}
         <form onSubmit={handleSend} className="mx-auto max-w-3xl">
-          <fieldset disabled={!send.ready || !!viewing || recording} className="flex items-end gap-2 rounded-3xl border border-white/10 bg-[#0B1120]/95 px-3 py-3 shadow-2xl backdrop-blur">
+          <fieldset disabled={!send.ready || !!viewing || recording} className="flex w-full min-w-0 items-end gap-1.5 rounded-3xl border border-white/10 bg-[#0B1120]/95 px-2 py-2.5 shadow-2xl backdrop-blur sm:gap-2 sm:px-3 sm:py-3">
             <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImagePick(e.target.files?.[0])} />
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="shrink-0 rounded-full border border-white/15 p-2.5 text-white/70 hover:border-[#E8C86A]/50 hover:text-[#F3DD9A]"
+              className="shrink-0 rounded-full border border-white/15 p-2 text-white/70 hover:border-[#E8C86A]/50 hover:text-[#F3DD9A]"
               title={ar ? 'إرفاق صورة' : 'Attach image'}
               aria-label={ar ? 'إرفاق صورة' : 'Attach image'}
             >
@@ -844,7 +849,7 @@ function SubscriberApp() {
             <button
               type="button"
               onClick={() => dataRef.current?.click()}
-              className={`shrink-0 rounded-full border p-2.5 ${pendingFile ? 'border-[#E8C86A] text-[#F3DD9A]' : 'border-white/15 text-white/70'}`}
+              className={`shrink-0 rounded-full border p-2 ${pendingFile ? 'border-[#E8C86A] text-[#F3DD9A]' : 'border-white/15 text-white/70'}`}
               title={ar ? 'إرفاق ملف أرقام (CSV)' : 'Attach a data file (CSV)'}
               aria-label={ar ? 'إرفاق ملف أرقام' : 'Attach data file'}
             >
@@ -853,7 +858,7 @@ function SubscriberApp() {
             <button
               type="button"
               onClick={() => (recording ? stopRecording() : startRecording())}
-              className={`shrink-0 rounded-full border p-2.5 ${recording ? 'border-red-400 bg-red-500 text-white' : 'border-white/15 text-white/70 hover:border-[#E8C86A]/50 hover:text-[#F3DD9A]'}`}
+              className={`shrink-0 rounded-full border p-2 ${recording ? 'border-red-400 bg-red-500 text-white' : 'border-white/15 text-white/70 hover:border-[#E8C86A]/50 hover:text-[#F3DD9A]'}`}
               title={ar ? 'تسجيل فويس' : 'Record voice'}
               aria-label={ar ? 'تسجيل فويس' : 'Record voice'}
             >
@@ -863,8 +868,8 @@ function SubscriberApp() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               rows={1}
-              placeholder={viewing ? (ar ? 'هذه محادثة قديمة — ابدأ محادثة جديدة للكتابة' : 'Archived chat — start a new chat to write') : ar ? 'اكتب أو سجّل فويس…' : 'Type or record voice…'}
-              className="max-h-28 min-w-0 flex-1 resize-none rounded-2xl border border-white/15 bg-white/[.04] px-4 py-2.5 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#E8C86A]/60"
+              placeholder={viewing ? (ar ? 'هذه محادثة قديمة — ابدأ محادثة جديدة للكتابة' : 'Archived chat — start a new chat to write') : ar ? 'اكتب رسالتك…' : 'Type a message…'}
+              className="max-h-28 w-0 min-w-0 flex-1 resize-none rounded-2xl border border-white/15 bg-white/[.04] px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/30 focus:border-[#E8C86A]/60"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault()
@@ -872,7 +877,7 @@ function SubscriberApp() {
                 }
               }}
             />
-            <button type="submit" disabled={send.pending || uploading} className="gold-btn shrink-0 rounded-full px-5 py-2.5 text-sm font-black disabled:opacity-60">
+            <button type="submit" disabled={send.pending || uploading} className="gold-btn shrink-0 whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm font-black disabled:opacity-60">
               {send.pending ? '…' : ar ? 'إرسال' : 'Send'}
             </button>
           </fieldset>

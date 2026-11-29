@@ -90,7 +90,7 @@ const T = {
     ],
     pricingTitle: 'عرض واحد واضح',
     pricingSub: 'جرّب مجانا يوم كامل، وبعدها اشتراك شهري واحد.',
-    offer: { trial: 'تجربة مجانية', trialSub: 'يوم كامل بدون دفع', then: 'بعدها', price: '700', cur: 'جنيه / شهر', days: 'لمدة 30 يوم من التفعيل', f: ['شات ذكي بالعربي والإنجليزي', 'دراسة جدوى ومواعيد وكود موقع وكتابة وبرومبتات صور وفيديو', 'بعد التجربة: حوّل 700 ج على الرقم اللي هيظهرلك جوه التطبيق', 'ارفع صورة التحويل، ويتفعل اشتراكك 30 يوم بعد المراجعة'], cta: 'اشترك الآن — حوّل وارفع الإيصال', trialLink: 'جرّب مجانا يوم (بدون دفع)' },
+    offer: { trial: 'تجربة مجانية', trialSub: 'يوم كامل بدون دفع', then: 'بعدها', price: '700', cur: 'جنيه / شهر', days: 'لمدة 30 يوم من التفعيل', f: ['شات ذكي بالعربي والإنجليزي', 'دراسة جدوى ومواعيد وكود موقع وكتابة وبرومبتات صور وفيديو', 'بعد التجربة: حوّل 700 ج على الرقم اللي هيظهرلك جوه التطبيق', 'ارفع صورة التحويل، ويتفعل اشتراكك 30 يوم بعد المراجعة'], cta: 'اشترك الآن — حوّل وارفع الإيصال', trialLink: 'جرّب مجانا يوم على حسابك (بدون دفع)' },
     contactTitle: 'احكي لنا فكرتك',
     contactSub: 'املأ النموذج وسنتواصل معك في أقرب وقت — بدون تسجيل',
     form: { name: 'اسمك', phone: 'رقم التواصل', type: 'نوع المشروع', msg: 'احكي لنا باختصار', send: 'إرسال الطلب', sent: 'وصلنا طلبك. هنتواصل معاك قريبا.' },
@@ -141,7 +141,7 @@ const T = {
     ],
     pricingTitle: 'One clear offer',
     pricingSub: 'Try it free for a full day, then one monthly plan.',
-    offer: { trial: 'Free trial', trialSub: 'A full day, no payment', then: 'Then', price: '700', cur: 'EGP / month', days: '30 days from activation', f: ['Smart chat in Arabic and English', 'Feasibility studies, scheduling, site code, writing and image prompts', 'After the trial: transfer 700 EGP to the number shown inside the app', 'Upload the transfer receipt; your 30 days start after review'], cta: 'Subscribe now — transfer and upload receipt', trialLink: 'Try free for a day (no payment)' },
+    offer: { trial: 'Free trial', trialSub: 'A full day, no payment', then: 'Then', price: '700', cur: 'EGP / month', days: '30 days from activation', f: ['Smart chat in Arabic and English', 'Feasibility studies, scheduling, site code, writing and image prompts', 'After the trial: transfer 700 EGP to the number shown inside the app', 'Upload the transfer receipt; your 30 days start after review'], cta: 'Subscribe now — transfer and upload receipt', trialLink: 'Try free for a day on your own account (no payment)' },
     contactTitle: 'Tell us your idea',
     contactSub: 'Fill the form and we will contact you soon — no signup',
     form: { name: 'Your name', phone: 'Contact number', type: 'Project type', msg: 'Briefly describe', send: 'Send request', sent: 'Request received. We will contact you soon.' },
@@ -291,7 +291,7 @@ function ThreeAAI() {
             ))}
           </ul>
           <a href={signedIn ? '/subscribe' : '/signup?next=/subscribe'} className="gold-btn mt-6 block rounded-full py-3 text-center font-black">{t.offer.cta}</a>
-          <a href={signedIn ? '/app' : '/signup'} className="mt-3 block rounded-full border border-white/20 py-2.5 text-center text-sm font-bold text-white/85">{t.offer.trialLink}</a>
+          <a href="/install" className="mt-3 block rounded-full border border-white/20 py-2.5 text-center text-sm font-bold text-white/85">{t.offer.trialLink}</a>
         </article>
       </section>
 

@@ -12,8 +12,21 @@ import { secret } from './env'
 
 async function create() {
   const db = await getDb()
-  const authSecret = await secret('BETTER_AUTH_SECRET')
-  if (!authSecret) throw new Error('BETTER_AUTH_SECRET is not set.')
+  let authSecret = await secret('BETTER_AUTH_SECRET')
+  if (!authSecret) {
+    // No secret configured (one-click installs): generate a random one once and keep it in this app's own database.
+    const { appSettings } = await import('../db/schema')
+    const { eq } = await import('drizzle-orm')
+    const read = async () => ((await db.select().from(appSettings).where(eq(appSettings.key, 'auth_secret')).get()) as { value: string } | undefined)?.value || ''
+    authSecret = await read()
+    if (!authSecret) {
+      const bytes = crypto.getRandomValues(new Uint8Array(32))
+      const fresh = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+      await db.insert(appSettings).values({ key: 'auth_secret', value: fresh }).onConflictDoNothing()
+      authSecret = await read()
+    }
+    if (!authSecret) throw new Error('BETTER_AUTH_SECRET is not set.')
+  }
   return betterAuth({
     appName: '3A AI',
     baseURL: (await secret('BETTER_AUTH_URL')) || undefined,

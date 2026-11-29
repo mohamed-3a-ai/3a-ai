@@ -62,7 +62,7 @@ function Signup() {
         ) : null}
         <h1 className="text-3xl font-black">{ar ? 'أنشئ حسابك المجاني' : 'Create your free account'}</h1>
         <p className="mt-2 text-sm text-white/60">
-          {ar ? 'سجّل برقم هاتفك واحصل على يوم تجربة كاملة للشات — أول حساب مسجل يصبح حساب المالك تلقائيا.' : 'Register with your phone and get one full free trial day — the first registered account becomes the owner automatically.'}
+          {ar ? 'سجّل برقم هاتفك عشان تدخل الشات.' : 'Register with your phone to use the chat.'}
         </p>
         <form
           onSubmit={(e) => {
