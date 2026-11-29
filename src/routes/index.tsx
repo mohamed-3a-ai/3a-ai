@@ -271,6 +271,30 @@ function ThreeAAI() {
         </div>
       </header>
 
+      {/* offer */}
+      <section id="pricing" className="mx-auto max-w-md px-4 py-8">
+        <h2 className="text-center text-2xl font-black md:text-3xl">{t.pricingTitle}</h2>
+        <p className="mt-2 text-center text-white/60">{t.pricingSub}</p>
+        <article className="mt-8 min-w-0 rounded-3xl border-2 border-[#E8C86A]/70 bg-gradient-to-b from-[#E8C86A]/15 to-transparent p-6 text-center">
+          <p className="text-lg font-black">{t.offer.trial}</p>
+          <p className="text-sm text-white/60">{t.offer.trialSub}</p>
+          <p className="mt-5 text-sm text-white/60">{t.offer.then}</p>
+          <p className="text-5xl font-black text-[#F3DD9A]">{t.offer.price}</p>
+          <p className="font-bold">{t.offer.cur}</p>
+          <p className="text-xs text-white/55">{t.offer.days}</p>
+          <ul className="mt-5 space-y-2.5 text-start text-sm">
+            {t.offer.f.map((f) => (
+              <li key={f} className="flex items-start gap-2 text-white/80">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E8C86A]" />
+                <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={signedIn ? '/subscribe' : '/signup?next=/subscribe'} className="gold-btn mt-6 block rounded-full py-3 text-center font-black">{t.offer.cta}</a>
+          <a href={signedIn ? '/app' : '/signup'} className="mt-3 block rounded-full border border-white/20 py-2.5 text-center text-sm font-bold text-white/85">{t.offer.trialLink}</a>
+        </article>
+      </section>
+
       {/* hero */}
       <section className="relative overflow-hidden">
         <div
@@ -389,29 +413,6 @@ function ThreeAAI() {
         </div>
       </section>
 
-      {/* offer */}
-      <section id="pricing" className="mx-auto max-w-md px-4 py-14">
-        <h2 className="text-center text-2xl font-black md:text-3xl">{t.pricingTitle}</h2>
-        <p className="mt-2 text-center text-white/60">{t.pricingSub}</p>
-        <article className="mt-8 min-w-0 rounded-3xl border-2 border-[#E8C86A]/70 bg-gradient-to-b from-[#E8C86A]/15 to-transparent p-6 text-center">
-          <p className="text-lg font-black">{t.offer.trial}</p>
-          <p className="text-sm text-white/60">{t.offer.trialSub}</p>
-          <p className="mt-5 text-sm text-white/60">{t.offer.then}</p>
-          <p className="text-5xl font-black text-[#F3DD9A]">{t.offer.price}</p>
-          <p className="font-bold">{t.offer.cur}</p>
-          <p className="text-xs text-white/55">{t.offer.days}</p>
-          <ul className="mt-5 space-y-2.5 text-start text-sm">
-            {t.offer.f.map((f) => (
-              <li key={f} className="flex items-start gap-2 text-white/80">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E8C86A]" />
-                <span className="min-w-0" style={{ overflowWrap: 'anywhere' }}>{f}</span>
-              </li>
-            ))}
-          </ul>
-          <a href={signedIn ? '/subscribe' : '/signup?next=/subscribe'} className="gold-btn mt-6 block rounded-full py-3 text-center font-black">{t.offer.cta}</a>
-          <a href={signedIn ? '/app' : '/signup'} className="mt-3 block rounded-full border border-white/20 py-2.5 text-center text-sm font-bold text-white/85">{t.offer.trialLink}</a>
-        </article>
-      </section>
 
       {/* contact */}
       <section id="contact" className="border-t border-white/10 bg-gradient-to-b from-[#E8C86A]/10 to-transparent">
