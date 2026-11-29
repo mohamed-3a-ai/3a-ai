@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Inter", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --color-gold-300: #f3dd9a;
+  --color-gold-400: #e8c86a;
+  --color-gold-500: #d4af37;
+  --color-ink-900: #070a12;
+  --color-ink-800: #0c1120;
+  --color-ink-700: #141b30;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #070a12;
+  color: #f5f2e8;
+}
+
+@layer base {
+  button {
+    color: inherit;
+  }
+  ::selection {
+    background: #d4af37;
+    color: #070a12;
+  }
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #f7e7a8 0%, #e8c86a 35%, #d4af37 65%, #f3dd9a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #f3dd9a 0%, #e8c86a 40%, #d4af37 100%);
+  color: #070a12 !important;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}

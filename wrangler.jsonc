@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "3a-ai",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "3a-ai-db",
+      // Replace with the id printed by `wrangler d1 create 3a-ai-db`. Any value works for local dev.
+      "database_id": "REPLACE_WITH_YOUR_D1_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
+  // Optional: uploads and generated images go to R2 when this binding exists, otherwise to D1.
+  // Create the bucket first (`wrangler r2 bucket create 3a-ai-files`), then uncomment:
+  // ,"r2_buckets": [{ "binding": "FILES", "bucket_name": "3a-ai-files" }]
+}
